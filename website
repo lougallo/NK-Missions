@@ -1,0 +1,101 @@
+# NK Missions — Static Site Starter
+
+A lightweight, bilingual (EN/KR) static website starter for **NKMissions.org**.
+Built for quick launch and easy editing.
+
+## What’s inside
+- `index.html` — one‑page site with sections: Home, About, Events, Messages, Give, Contact
+- `privacy.html`, `terms.html`
+- `assets/css/styles.css` — modern, responsive styling
+- `assets/js/main.js` — language toggle (EN/KR), mobile nav
+- `assets/img/*` — logo, hero, OG image, favicons (placeholders)
+
+## Language toggle
+All translatable strings use `data-i18n` attributes in HTML and are stored in `assets/js/main.js`.
+The selected language is saved in `localStorage` and applied on reload.
+
+## Edit content
+Open `index.html` and update the text and placeholders:
+- Replace TBD dates/locations in Events
+- Update email links (`lou@nkmissions.org`)
+- Replace the Donorbox link (`#`) with your real donation page
+- Swap hero and OG images in `assets/img/` if you have real photos
+
+## Deploy (any of these is great)
+- **Netlify**: drag‑and‑drop this folder; set the site domain to `nkmissions.org`
+- **Vercel**: import as a static project
+- **GitHub Pages**: push to a repo and enable Pages
+- **Cloudflare Pages**: drag‑and‑drop
+
+## Domain & HTTPS
+Point `nkmissions.org` to your hosting’s DNS, add `www` as a CNAME, and enable HTTPS.
+
+## Fonts
+This template loads Inter (EN) and Noto Sans KR (KO) from Google Fonts.
+If you prefer local or self‑hosted fonts, remove the `<link>` tags in `<head>` and include your own.
+
+## License
+Free for your use.
+
+## Contact form (info@nkmissions.org)
+This template includes a contact form that **by default** will:
+- Work automatically on **Netlify** (Netlify Forms). In your Netlify dashboard, enable notifications to forward submissions to **info@nkmissions.org**.
+- If not on Netlify and no Formspree is configured, it **falls back to email** by opening your mail client to send to **info@nkmissions.org**.
+
+**Option A — Netlify Forms (zero config):**
+- Deploy to Netlify. The form (`name="contact"`) uses `data-netlify="true"` and a honeypot field.
+- In Netlify → Forms → Notifications, set email notifications to **info@nkmissions.org**.
+
+**Option B — Formspree (email forwarder):**
+- Create a Formspree form for **info@nkmissions.org** and copy your endpoint (e.g., `https://formspree.io/f/abcd1234`).
+- In `assets/js/main.js`, set `FORMSPREE_ENDPOINT` to that URL.
+- The form will submit via AJAX and show a success message.
+
+
+
+## Git cheatsheet
+Use Git to track changes and (optionally) auto-deploy via Netlify.
+
+**First-time setup**
+```bash
+git config --global user.name "Lou"
+git config --global user.email "lou@nkmissions.org"
+```
+
+**Initialize and commit**
+```bash
+cd nkmissions-site
+git init
+git add .
+git commit -m "Initial commit: NK Missions static site"
+```
+
+**Create a GitHub repo and push**
+```bash
+git branch -M main
+git remote add origin https://github.com/<your-username>/nkmissions-site.git
+git push -u origin main
+```
+
+**Daily workflow**
+```bash
+git status
+git add -A
+git commit -m "Update events and contact form"
+git push
+```
+
+**Feature branch (safe experiments)**
+```bash
+git switch -c add-blog
+# ...edit files...
+git add -A
+git commit -m "Add blog page"
+git push -u origin add-blog
+```
+
+**Optional: Auto-deploy with Netlify**
+1. In Netlify → *New site from Git*, connect your GitHub repo.
+2. Pick the `main` branch. (Build settings: none needed for a static site.)
+3. Every `git push` to `main` re-publishes the site automatically.
+4. Netlify → Forms → Notifications: email submissions to **info@nkmissions.org**.
